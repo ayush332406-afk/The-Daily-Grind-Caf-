@@ -1,0 +1,6 @@
+{
+  "name": "The Daily Grind Café",
+  "description": "A premium, responsive specialty café website with artisanal menu, story, location, and enquiry tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
