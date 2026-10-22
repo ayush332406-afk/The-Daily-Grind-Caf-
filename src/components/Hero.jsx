@@ -34,10 +34,10 @@ export const Hero = ({ onOpenReservation }) => {
     <section id="home" className="relative pt-6 pb-14 md:pt-10 md:pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Subtle Concept Badge */}
-        <div className="mb-6 inline-flex items-center gap-2 text-xs text-[#7A6455] bg-[#F5EFEB] border border-[#EADBCE] rounded-full px-3.5 py-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C26343]"></span>
-          <span>Shade-Grown Western Ghats Coffee · 48-Hour Sourdough Fermentation</span>
+        {/* Editorial Eyebrow */}
+        <div className="mb-4 flex items-center gap-2.5 text-xs uppercase tracking-widest text-[#C26343] font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C26343]" />
+          <span>Est. 2021 · Indiranagar, Bengaluru · Single-Estate Specialty Coffee</span>
         </div>
 
         {/* Balanced Hero Grid: 7 cols for Editorial Focus, 5 cols for Compact Visual */}
@@ -54,13 +54,15 @@ export const Hero = ({ onOpenReservation }) => {
               {CAFE_CONFIG.brand.subheading}
             </p>
 
-            {/* Quick feature tags */}
+            {/* Unboxed editorial attributes */}
             <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#7A6455] pt-1">
               <span>Chikmagalur & Coorg Estates</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="text-[#C26343]">·</span>
               <span>In-House Sourdough Bakes</span>
-              <span aria-hidden="true">·</span>
-              <span>Fresh Micro-Batches</span>
+              <span aria-hidden="true" className="text-[#C26343]">·</span>
+              <span>Hand Pour-Over Bar</span>
+              <span aria-hidden="true" className="text-[#C26343]">·</span>
+              <span>Pet-Friendly Verandah</span>
             </div>
 
             {/* Primary Action Buttons */}

@@ -51,10 +51,9 @@ export const ReviewsSection = ({ reviews }) => {
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1A1310] tracking-tight">
             Words From Our Tables
           </h2>
-
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EADBCE]/50 text-xs text-[#7A6455]">
-            <span>Reflections from our morning patrons, neighbourhood readers, and weekend regulars.</span>
-          </div>
+          <p className="mt-3 text-xs sm:text-sm text-[#7A6455]">
+            Reflections from morning regulars, neighbourhood readers, and weekend brunch guests in Indiranagar.
+          </p>
         </div>
 
         {/* Reviews Grid */}
@@ -92,8 +91,8 @@ export const ReviewsSection = ({ reviews }) => {
                       </p>
                     </div>
                     {rev?.favouriteItem && (
-                      <span className="text-[11px] text-[#A85033] bg-[#F5EFEB] px-2 py-0.5 rounded font-medium">
-                        {rev.favouriteItem}
+                      <span className="text-[11px] text-[#C26343] font-medium tracking-wide">
+                        · {rev.favouriteItem}
                       </span>
                     )}
                   </div>

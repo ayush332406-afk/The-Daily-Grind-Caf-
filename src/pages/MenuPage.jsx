@@ -69,10 +69,9 @@ export const MenuPage = ({ menuItems = [], onSelectItem, onQuickAddToOrder }) =>
             Every coffee bean is traceable to family-owned estates in Chikmagalur and Coorg. All sourdough breads, croissants, and brioches are laminated and baked fresh before sunrise.
           </p>
 
-          <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EADBCE]/50 border border-[#EADBCE] text-xs text-[#4E3A2F]">
-            <Sparkles className="w-3.5 h-3.5 text-[#C26343]" />
-            <span>All coffee offerings available with farm fresh organic milk or creamy oat milk (+₹40)</span>
-          </div>
+          <p className="mt-4 text-xs text-[#7A6455]">
+            All coffee offerings available with farm-fresh dairy or barista oat milk (+₹40) · Whole beans ground on request
+          </p>
         </div>
 
         {/* Filter Controls Bar */}
@@ -213,11 +212,11 @@ export const MenuPage = ({ menuItems = [], onSelectItem, onQuickAddToOrder }) =>
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {item.badge && (
-                    <span className="absolute top-3 left-3 bg-[#1A1310]/90 backdrop-blur-xs text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                    <span className="absolute top-3 left-3 bg-[#1A1310]/85 backdrop-blur-xs text-[#FAF8F5] text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded">
                       {item.badge}
                     </span>
                   )}
-                  <span className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs text-[#1A1310] font-serif font-bold text-sm px-3 py-1 rounded-full shadow-xs">
+                  <span className="absolute bottom-3 right-3 bg-[#FAF8F5]/95 backdrop-blur-xs text-[#1A1310] font-mono font-bold text-sm px-2.5 py-1 rounded shadow-xs tabular-nums">
                     ₹{item.priceINR}
                   </span>
                 </div>

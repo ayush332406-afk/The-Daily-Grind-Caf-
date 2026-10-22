@@ -96,7 +96,80 @@ export const HomePage = ({ onOpenReservation, onSelectItem, menuItems = [] }) =>
         </div>
       </section>
 
-      {/* 4. Atmosphere & Gallery Snippet */}
+      {/* 4. The Craftsmanship & Brewing Discipline */}
+      <section className="py-20 bg-[#FAF8F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs uppercase tracking-widest text-[#C26343] font-semibold block mb-2">
+              The Daily Ritual
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1A1310] tracking-tight">
+              Three Disciplines of Our Bar
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4E3A2F] mt-3 leading-relaxed">
+              Precision in every gram, millimeter of foam, and degree of water temperature.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white p-7 rounded-3xl border border-[#EADBCE] shadow-xs flex flex-col justify-between space-y-5">
+              <div>
+                <span className="text-xs font-mono font-bold text-[#C26343] block mb-2">
+                  01 · Extraction
+                </span>
+                <h3 className="font-serif font-bold text-xl text-[#1A1310]">
+                  The Dawn Dial-In
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4E3A2F] mt-2.5 leading-relaxed">
+                  Every morning at 06:45 AM, our lead barista tests four extractions on our dual-boiler machine. Grind sizes and water pressure are calibrated to the day’s ambient humidity.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#F5EFEB] flex items-center justify-between text-[11px] text-[#7A6455]">
+                <span>Parameter: 93.5°C Bloom</span>
+                <span className="font-medium text-[#C26343]">9.2 Bars Pressure</span>
+              </div>
+            </div>
+
+            <div className="bg-white p-7 rounded-3xl border border-[#EADBCE] shadow-xs flex flex-col justify-between space-y-5">
+              <div>
+                <span className="text-xs font-mono font-bold text-[#C26343] block mb-2">
+                  02 · Viennoiserie
+                </span>
+                <h3 className="font-serif font-bold text-xl text-[#1A1310]">
+                  27-Layer Butter Lamination
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4E3A2F] mt-2.5 leading-relaxed">
+                  Our sourdough pastries undergo 48 hours of slow, cold-retard fermentation. Laminated by hand with French cultured butter, baked fresh in small batches throughout the morning.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#F5EFEB] flex items-center justify-between text-[11px] text-[#7A6455]">
+                <span>Cold Fermentation: 48 Hrs</span>
+                <span className="font-medium text-[#C26343]">French Butter 84%</span>
+              </div>
+            </div>
+
+            <div className="bg-white p-7 rounded-3xl border border-[#EADBCE] shadow-xs flex flex-col justify-between space-y-5">
+              <div>
+                <span className="text-xs font-mono font-bold text-[#C26343] block mb-2">
+                  03 · Cold Extraction
+                </span>
+                <h3 className="font-serif font-bold text-xl text-[#1A1310]">
+                  Kyoto Atmospheric Drip
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4E3A2F] mt-2.5 leading-relaxed">
+                  Single drops of ice-chilled water filter through Coorg washed micro-lots across 12 unhurried hours. Produces zero harsh astringency with deep cocoa and blackcurrant notes.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#F5EFEB] flex items-center justify-between text-[11px] text-[#7A6455]">
+                <span>Rate: 1 Drop / 3 Sec</span>
+                <span className="font-medium text-[#C26343]">12-Hour Extraction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Atmosphere & Gallery Snippet */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">

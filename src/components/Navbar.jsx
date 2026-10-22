@@ -26,7 +26,6 @@ export const Navbar = ({ onOpenReservation }) => {
     { name: 'Menu', path: '/menu' },
     { name: 'Our Story', path: '/story' },
     { name: 'Gallery', path: '/gallery' },
-    { name: 'Order Ahead', path: '/order' },
     { name: 'Visit Us', path: '/contact' },
   ];
 
