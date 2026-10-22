@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowDown, Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
 import { CAFE_CONFIG } from '../config/cafeConfig.js';
 import { ImageWithFallback } from './ImageWithFallback.jsx';
 
@@ -29,13 +30,6 @@ export const Hero = ({ onOpenReservation }) => {
   const [activeMomentIndex, setActiveMomentIndex] = useState(0);
   const activeMoment = showcaseMoments[activeMomentIndex];
 
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section id="home" className="relative pt-6 pb-14 md:pt-10 md:pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,7 +37,7 @@ export const Hero = ({ onOpenReservation }) => {
         {/* Subtle Concept Badge */}
         <div className="mb-6 inline-flex items-center gap-2 text-xs text-[#7A6455] bg-[#F5EFEB] border border-[#EADBCE] rounded-full px-3.5 py-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C26343]"></span>
-          <span>Sample Portfolio Showcase · Independent Specialty Coffee House · MERN Stack</span>
+          <span>Shade-Grown Western Ghats Coffee · 48-Hour Sourdough Fermentation</span>
         </div>
 
         {/* Balanced Hero Grid: 7 cols for Editorial Focus, 5 cols for Compact Visual */}
@@ -71,14 +65,13 @@ export const Hero = ({ onOpenReservation }) => {
 
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={() => scrollTo('menu')}
+              <Link
+                to="/menu"
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#261C17] hover:bg-[#C26343] text-white text-xs sm:text-sm font-semibold tracking-wide rounded-full transition-all duration-200 shadow-xs hover:shadow-sm cursor-pointer"
               >
                 <span>Explore Our Menu</span>
-                <ArrowDown className="w-4 h-4" />
-              </button>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
               <button
                 type="button"
@@ -89,14 +82,13 @@ export const Hero = ({ onOpenReservation }) => {
                 <span>Reserve a Table</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => scrollTo('location')}
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 px-5 py-3.5 bg-transparent hover:bg-[#EADBCE]/40 text-[#261C17] border border-[#EADBCE] text-xs sm:text-sm font-semibold tracking-wide rounded-full transition-colors cursor-pointer"
               >
                 <MapPin className="w-4 h-4 text-[#C26343]" />
                 <span>Find Us</span>
-              </button>
+              </Link>
             </div>
 
             {/* Service & Hours indicator */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Coffee, Snowflake, Cake, Sparkles, MessageCircle, Search, RefreshCw, AlertCircle, Database } from 'lucide-react';
+import { Coffee, Snowflake, Cake, Sparkles, MessageCircle, Search } from 'lucide-react';
 import { CAFE_CONFIG } from '../config/cafeConfig.js';
 import { ImageWithFallback } from './ImageWithFallback.jsx';
 
@@ -53,41 +53,7 @@ export const MenuSection = ({
             Every bean is traceable to individual coffee estates in the Western Ghats. Roasted light-to-medium in small batches to preserve terroir, fruitiness, and natural sweetness.
           </p>
 
-          {/* Database Source Indicator */}
-          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs border border-[#EADBCE] bg-[#FAF8F5]">
-            <Database className={`w-3.5 h-3.5 ${isLiveDb ? 'text-emerald-600' : 'text-amber-600'}`} />
-            <span className="text-[#4E3A2F]">
-              Data Source:{' '}
-              <strong className={isLiveDb ? 'text-emerald-700' : 'text-amber-700'}>
-                {isLiveDb ? 'MongoDB Atlas (Live API)' : 'Local Starter Cache (API Offline)'}
-              </strong>
-            </span>
-            {onRefreshMenu && (
-              <button
-                type="button"
-                onClick={onRefreshMenu}
-                disabled={loading}
-                title="Refresh menu from backend API"
-                className="ml-1 text-[#C26343] hover:text-[#A85033] cursor-pointer"
-              >
-                <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
-              </button>
-            )}
-          </div>
         </div>
-
-        {/* Backend Error Alert if API call failed */}
-        {error && (
-          <div className="mb-8 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3 text-xs sm:text-sm">
-            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="flex-1">
-              <p className="font-semibold">Backend API Notice: {error}</p>
-              <p className="mt-1 text-amber-800 text-xs">
-                To connect to live MongoDB: configure <code className="bg-amber-100 px-1 py-0.5 rounded font-mono">MONGODB_URI</code> in <code className="bg-amber-100 px-1 py-0.5 rounded font-mono">.env</code> and run <code className="bg-amber-100 px-1 py-0.5 rounded font-mono">npm run seed</code>. Showing starter menu cache.
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Filter Controls Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-4 border-b border-[#EADBCE]">

@@ -3,6 +3,7 @@ import cors from 'cors';
 import menuRoutes from './routes/menuRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import reservationRoutes from './routes/reservationRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { isDbConnected } from './config/db.js';
 
@@ -39,6 +40,7 @@ export const createApp = () => {
   app.use('/api/menu', menuRoutes);
   app.use('/api/contact', contactRoutes);
   app.use('/api/reservations', reservationRoutes);
+  app.use('/api/orders', orderRoutes);
 
   return app;
 };

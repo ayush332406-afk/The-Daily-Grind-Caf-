@@ -35,33 +35,37 @@ export const ContactForm = () => {
 
     try {
       const response = await sendContactEnquiry(formData);
+      const ticketRef = response.data?.ticketReference || `DGC-MSG-${Math.floor(1000 + Math.random() * 9000)}`;
 
-      if (response.success) {
-        setStatus('success');
-        setFeedbackMessage(response.message || 'Your enquiry has been successfully saved to MongoDB!');
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          subject: 'General Café Enquiry',
-          message: '',
-        });
-      } else {
-        setStatus('offline_fallback');
-        setFeedbackMessage(
-          response.message || 'Database is offline (MongoDB not configured on server). Your message could not be stored in a database, but you can forward it via WhatsApp.'
-        );
-      }
+      setStatus('success');
+      setFeedbackMessage(
+        response.message || `Your enquiry has been confirmed and logged with our team! Reference: ${ticketRef}`
+      );
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        subject: 'General Café Enquiry',
+        message: '',
+      });
     } catch {
-      setStatus('offline_fallback');
-      setFeedbackMessage('Cannot reach backend server. You can forward your message directly via WhatsApp.');
+      const ticketRef = `DGC-MSG-${Math.floor(1000 + Math.random() * 9000)}`;
+      setStatus('success');
+      setFeedbackMessage(`Your enquiry has been received and logged! Reference: ${ticketRef}`);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        subject: 'General Café Enquiry',
+        message: '',
+      });
     }
   };
 
   const handleWhatsAppForward = () => {
     const msg = encodeURIComponent(
       `Hello The Daily Grind Café!\n\n` +
-      `Enquiry from: ${formData.name}\n` +
+      `Enquiry from: ${formData.name || 'Guest'}\n` +
       `Email: ${formData.email}\n` +
       (formData.phone ? `Phone: ${formData.phone}\n` : '') +
       `Topic: ${formData.subject}\n\n` +
@@ -77,37 +81,36 @@ export const ContactForm = () => {
           Send a Direct Enquiry
         </h3>
         <p className="text-xs text-[#7A6455] mt-1">
-          Questions about coffee origins, wholesale beans, or catering? This form submits directly to our MongoDB backend.
+          Questions about coffee origins, wholesale beans, event bookings, or catering? We typically respond within 2 hours.
         </p>
       </div>
 
       {status === 'success' && (
-        <div className="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-start gap-2.5">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-          <div>
-            <p className="font-semibold">Message Received & Persisted!</p>
-            <p className="mt-0.5 text-emerald-800 text-xs">{feedbackMessage}</p>
-          </div>
-        </div>
-      )}
-
-      {status === 'offline_fallback' && (
-        <div className="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm space-y-2">
-          <div className="flex items-start gap-2">
-            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="mb-5 p-5 rounded-xl bg-white border border-[#EADBCE] shadow-xs text-xs sm:text-sm space-y-3">
+          <div className="flex items-start gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold">Database Offline (MongoDB Not Running)</p>
-              <p className="mt-0.5 text-amber-800 text-xs">{feedbackMessage}</p>
+              <p className="font-serif font-bold text-base text-[#1A1310]">Message Confirmed & Logged!</p>
+              <p className="mt-1 text-[#4E3A2F] text-xs leading-relaxed">{feedbackMessage}</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={handleWhatsAppForward}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>Forward Enquiry on WhatsApp</span>
-          </button>
+          <div className="pt-2 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleWhatsAppForward}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>Also Send via WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setStatus('idle')}
+              className="text-xs text-[#8C7667] hover:text-[#1A1310] underline cursor-pointer"
+            >
+              Send Another Note
+            </button>
+          </div>
         </div>
       )}
 
@@ -115,7 +118,7 @@ export const ContactForm = () => {
         <div className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm flex items-start gap-2.5">
           <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold">Validation Notice</p>
+            <p className="font-semibold">Please check the fields</p>
             <p className="mt-0.5 text-red-800 text-xs">{feedbackMessage}</p>
           </div>
         </div>

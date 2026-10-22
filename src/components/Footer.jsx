@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Coffee, Instagram, Facebook, Twitter, Music, ArrowUp } from 'lucide-react';
 import { CAFE_CONFIG } from '../config/cafeConfig.js';
 
@@ -8,12 +9,13 @@ export const Footer = () => {
   };
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Menu & Roastery', href: '#menu' },
-    { name: 'Our Story', href: '#story' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Location & Hours', href: '#location' },
-    { name: 'Contact & Enquiries', href: '#contact' },
+    { name: 'Home', path: '/' },
+    { name: 'Menu & Roastery', path: '/menu' },
+    { name: 'Our Story', path: '/story' },
+    { name: 'Photo Gallery', path: '/gallery' },
+    { name: 'Order Ahead', path: '/order' },
+    { name: 'Reserve Table', path: '/reservations' },
+    { name: 'Visit Us & Contact', path: '/contact' },
   ];
 
   return (
@@ -25,21 +27,21 @@ export const Footer = () => {
           
           {/* Brand & Manifesto */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#C26343] flex items-center justify-center text-white">
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <span className="w-8 h-8 rounded-full bg-[#C26343] flex items-center justify-center text-white group-hover:scale-105 transition-transform">
                 <Coffee className="w-4 h-4" />
               </span>
-              <span className="text-xl font-serif font-bold tracking-tight text-white">
+              <span className="text-xl font-serif font-bold tracking-tight text-white group-hover:text-[#EADBCE] transition-colors">
                 {CAFE_CONFIG.brand.name}
               </span>
-            </div>
+            </Link>
 
             <p className="text-sm text-[#D8C3B0] leading-relaxed max-w-sm">
               {CAFE_CONFIG.brand.shortBio}
             </p>
 
             <div className="pt-2 text-xs text-[#8C7667]">
-              <span>Chikmagalur & Coorg Single-Estate Lots · Express + MongoDB REST Stack</span>
+              <span>Chikmagalur & Coorg Single-Estate Lots · Roasted Weekly in Small Batches</span>
             </div>
           </div>
 
@@ -51,12 +53,12 @@ export const Footer = () => {
             <ul className="space-y-2 text-sm text-[#D8C3B0]">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.path}
                     className="hover:text-white transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
